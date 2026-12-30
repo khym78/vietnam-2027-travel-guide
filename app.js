@@ -146,14 +146,17 @@ function renderMatrix() {
 function renderRows(region) {
   const tbody = document.getElementById('rows');
   const list = region === 'all' ? ITEMS : ITEMS.filter(i => i.r === region);
-  tbody.innerHTML = list.map(i => `
+  tbody.innerHTML = list.map(i => {
+    const badge = i.badge ? `<span class="role-badge">${i.badge}</span>` : '';
+    return `
     <tr>
-      <th scope="row">${i.name}<span class="dest-meta">${i.meta}</span></th>
+      <th scope="row">${i.name}${badge}<span class="dest-meta">${i.meta}</span></th>
       <td><span class="win-pill">${i.win}</span></td>
       <td><span class="risk-tag ${i.risk}">${i.rl}</span>${i.con}</td>
       <td>${i.avoid}</td>
     </tr>
-  `).join('');
+  `;
+  }).join('');
 }
 
 const btnBase = document.getElementById('btn-base');
