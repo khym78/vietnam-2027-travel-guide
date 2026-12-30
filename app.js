@@ -21,7 +21,7 @@ function renderLegend() {
   });
   const g1 = document.createElement('span');
   g1.className = 'legend-item';
-  g1.innerHTML = '<span class="swatch-box" style="background:var(--best-bg);border:1px solid var(--best-bd)"></span>Sweet-spot gaps';
+  g1.innerHTML = '<span class="swatch-box" style="background:var(--best-bg);border:1px solid var(--best-bd)"></span>Best travel windows';
   box.appendChild(g1);
   const g2 = document.createElement('span');
   g2.className = 'legend-item';
@@ -40,17 +40,17 @@ function renderChart() {
   const y = t => pad.t + ((maxT - t) / (maxT - minT)) * ih;
 
   const bands = [
-    { start: 0.16, end: 0.71, fill: 'var(--best-bd)', op: '0.28', label: 'Gap 1', lx: 0.435, lcol: 'var(--best-tx)' },
-    { start: 0.74, end: 1.89, fill: 'var(--warm-bd)', op: '0.26', label: 'Tet rush', lx: 1.315, lcol: 'var(--warm-tx)' },
-    { start: 1.93, end: 2.65, fill: 'var(--best-bd)', op: '0.32', label: 'Gap 2', lx: 2.29, lcol: 'var(--best-tx)' },
-    { start: 10.45, end: 11.68, fill: 'var(--best-bd)', op: '0.28', label: 'Gap 3', lx: 11.06, lcol: 'var(--best-tx)' }
+    { start: 0.16, end: 0.71, fill: 'var(--best-bd)', op: '0.28', label: 'Window 1', lx: 0.34, lcol: 'var(--best-tx)' },
+    { start: 0.74, end: 1.89, fill: 'var(--warm-bd)', op: '0.26', label: 'Tet surge', lx: 1.32, lcol: 'var(--warm-tx)' },
+    { start: 1.93, end: 2.65, fill: 'var(--best-bd)', op: '0.32', label: 'Window 2', lx: 2.34, lcol: 'var(--best-tx)' },
+    { start: 10.45, end: 11.68, fill: 'var(--best-bd)', op: '0.28', label: 'Window 3', lx: 11.06, lcol: 'var(--best-tx)' }
   ];
   bands.forEach(b => {
     const x1 = xPos(b.start), x2 = xPos(b.end);
     el('rect', { x: x1, y: pad.t, width: Math.max(4, x2 - x1), height: ih, fill: b.fill, opacity: b.op }, svg);
     const lbl = el('text', {
       x: xPos(b.lx), y: pad.t - 8, 'text-anchor': 'middle',
-      fill: b.lcol, 'font-size': '10.5', 'font-weight': '700'
+      fill: b.lcol, 'font-size': '9.8', 'font-weight': '700'
     }, svg);
     lbl.textContent = b.label;
   });
@@ -77,7 +77,7 @@ function renderChart() {
     x: W - pad.r - 4, y: y(35) - 6, 'text-anchor': 'end',
     fill: 'var(--danger)', 'font-size': '10.5', 'font-weight': '700'
   }, svg);
-  hw.textContent = '35°C heatwave threshold';
+  hw.textContent = '35°C heatwave line';
 
   MONTHS.forEach((m, i) => {
     const txt = el('text', {
@@ -98,7 +98,7 @@ function renderChart() {
     el('polyline', attrs, svg);
     d.max.forEach((v, i) => {
       const val = v + shift;
-      const label = `${d.name} (${MONTHS[i]}): ${val.toFixed(1)}°C avg afternoon high · ${d.rain[i]} mm rain`;
+      const label = `${d.name} in ${FULL_MONTHS[i]}: ${val.toFixed(1)}°C average afternoon high, ${d.rain[i]} millimeters of rain.`;
       const c = el('circle', {
         cx: xCenter(i), cy: y(Math.min(maxT, val)), r: '3.2',
         fill: d.color, style: 'cursor:pointer'
@@ -113,7 +113,7 @@ function renderChart() {
 }
 
 function classify(roundedTemp, rain) {
-  if (roundedTemp >= 33 && rain >= 180) return { cls: 'c-hot', label: 'H+W' };
+  if (roundedTemp >= 33 && rain >= 180) return { cls: 'c-hot', label: 'Hot, wet' };
   if (roundedTemp >= 33) return { cls: 'c-hot', label: 'Hot' };
   if (rain >= 180) return { cls: 'c-wet', label: 'Wet' };
   if (roundedTemp >= 30) return { cls: 'c-warm', label: 'Warm' };
@@ -136,7 +136,7 @@ function renderMatrix() {
     const cells = d.max.map((v, i) => {
       const rounded = Math.round(v + shift);
       const { cls, label } = classify(rounded, d.rain[i]);
-      return `<td><div class="cell ${cls}" title="${d.name} ${MONTHS[i]}: ${(v + shift).toFixed(1)}°C high, ${d.rain[i]} mm rain"><span class="tag">${label}</span>${rounded}°</div></td>`;
+      return `<td><div class="cell ${cls}" title="${d.name} in ${FULL_MONTHS[i]}: ${(v + shift).toFixed(1)}°C high, ${d.rain[i]} millimeters of rain."><span class="tag">${label}</span>${rounded}°</div></td>`;
     }).join('');
     return `<tr><th scope="row">${d.name}<span>${d.region}</span></th>${cells}</tr>`;
   }).join('');
@@ -189,11 +189,11 @@ const copyStatus = document.getElementById('copy-status');
 copyBtn.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(SUMMARY_TEXT);
-    copyBtn.textContent = 'Copied!';
-    copyStatus.textContent = 'Short summary copied to clipboard.';
+    copyBtn.textContent = 'Copied';
+    copyStatus.textContent = 'Short summary copied to the clipboard.';
   } catch {
     copyBtn.textContent = 'Copy failed';
-    copyStatus.textContent = 'Could not access clipboard.';
+    copyStatus.textContent = 'Clipboard access is blocked.';
   }
   setTimeout(() => { copyBtn.textContent = 'Copy short summary'; }, 2200);
 });

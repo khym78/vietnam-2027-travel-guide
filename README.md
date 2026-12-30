@@ -1,5 +1,5 @@
-# Vietnam 2027 Travel Timing Guide
+# Vietnam 2027 travel timing guide
 
-Static, self-contained HTML guide to visiting Vietnam in 2027 while avoiding recent peak heat and major holiday rushes.
+Static HTML guide to visiting Vietnam in 2027 while avoiding recent heatwaves and major holiday crowds.
 
 Live page: https://khym78.github.io/vietnam-2027-travel-guide/
